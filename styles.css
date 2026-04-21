@@ -335,9 +335,29 @@ body .grain { display: none; }
   pointer-events: none;
   overflow: hidden;
 }
-.mountain-layer svg { display: block; width: 100%; }
+.mountains-svg { display: block; width: 100%; }
 /* Mountains are intentionally static — motion up here read as waves, not ridges.
    The aurora carries the life of the scene instead. */
+
+/* Mont Bellevue communications tower — absolute-positioned outside the mountain SVG
+   so it keeps a fixed aspect ratio. Percentages mirror the tower's original placement
+   inside the 1440×360 mountain viewBox (x=800/1440, y-top=158/360, y-base=205/360).
+   Height is expressed in vh so it tracks the mountain SVG height without needing a
+   definite-height parent (`height: %` on children of an auto-height absolutely-positioned
+   parent doesn't resolve reliably). 5.75vh ≈ 13.06% × 44vh. */
+.mtn-tower-svg {
+  position: absolute;
+  left: 55.55%;
+  top: 43.89%;
+  height: 5.75vh;
+  aspect-ratio: 12 / 47;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+@media (max-width: 720px) {
+  /* Mountain layer drops to 28vh on narrow screens; scale the tower to match. */
+  .mtn-tower-svg { height: 3.66vh; }
+}
 
 /* Mont Bellevue aviation beacon — slow ice blink on top of the mast.
    Rendered as an absolutely-positioned HTML span so it stays a perfect circle
@@ -349,11 +369,6 @@ body .grain { display: none; }
 .mtn-tower line.mast { stroke-width: 1.6; }
 .mtn-tower line.beam { stroke-width: 1.2; }
 .mtn-tower line.guy  { stroke-width: 0.8; }
-@media (max-width: 860px) {
-  .mtn-tower line.mast { stroke-width: 2.4; }
-  .mtn-tower line.beam { stroke-width: 1.8; }
-  .mtn-tower line.guy  { stroke-width: 1.2; }
-}
 
 .mtn-beacon {
   position: absolute;
@@ -369,9 +384,6 @@ body .grain { display: none; }
   filter: drop-shadow(0 0 3px var(--ice));
   pointer-events: none;
   z-index: 2;
-}
-@media (max-width: 860px) {
-  .mtn-beacon { width: 8px; height: 8px; margin-left: -4px; margin-top: -4px; filter: drop-shadow(0 0 4px var(--ice)); }
 }
 @keyframes beacon-blink {
   0%, 45%  { opacity: 0.25; }
@@ -978,7 +990,7 @@ body .tag { color: var(--fog); }
   .hero h1 { margin-top: 18px; }
   .hero-sub { font-size: 16px; margin-top: 20px; }
   .hero-cta-row { margin-top: 28px; }
-  .mountain-layer svg { height: 28vh !important; }
+  .mountains-svg { height: 28vh !important; }
   .btn { padding: 14px 20px; font-size: 12px; }
   .section-head { margin-bottom: 44px; }
   .service { padding: 28px 24px; }

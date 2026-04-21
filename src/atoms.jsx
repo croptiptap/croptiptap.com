@@ -10,7 +10,7 @@ const Logo = ({ className = 'nav-logo' }) => (
 //   - Mont Bellevue's communications tower sits on a mid-range peak (~x 800)
 const Mountains = () => (
   <div className="mountain-layer" aria-hidden>
-    <svg viewBox="0 0 1440 360" preserveAspectRatio="none" style={{ height: '44vh' }}>
+    <svg className="mountains-svg" viewBox="0 0 1440 360" preserveAspectRatio="none" style={{ height: '44vh' }}>
       <defs>
         <linearGradient id="m1" x1="0" x2="0" y1="0" y2="1">
           <stop offset="0" stopColor="#93a8bd" stopOpacity="0" />
@@ -33,16 +33,21 @@ const Mountains = () => (
                L1440 360 L0 360 Z" fill="url(#m1)" opacity="0.9" />
       {/* Mid range */}
       <path d="M0 280 L100 250 L200 265 L320 225 L440 255 L560 220 L680 245 L800 205 L960 250 L1080 225 L1200 255 L1320 230 L1440 260 L1440 360 L0 360 Z" fill="url(#m2)" opacity="0.9" />
-      {/* Mont Bellevue communications tower — sits on the mid-range peak at x=800, y=205.
-          Thin silhouette with a small aviation-light beacon on top. */}
-      <g className="mtn-tower" opacity="0.9">
-        <line className="mast" x1="800" y1="205" x2="800" y2="158" stroke="#2a3748" strokeLinecap="square" />
-        <line className="guy"  x1="800" y1="175" x2="794" y2="200" stroke="#2a3748" opacity="0.7" />
-        <line className="guy"  x1="800" y1="175" x2="806" y2="200" stroke="#2a3748" opacity="0.7" />
-        <line className="beam" x1="795" y1="168" x2="805" y2="168" stroke="#2a3748" />
-      </g>
       {/* Near range */}
       <path d="M0 320 L140 290 L260 310 L400 275 L540 305 L680 280 L820 300 L960 275 L1100 305 L1240 280 L1440 305 L1440 360 L0 360 Z" fill="url(#m3)" opacity="0.95" />
+    </svg>
+    {/* Mont Bellevue communications tower — rendered as its own SVG so it keeps its
+        proportions on narrow viewports. The mountain SVG uses preserveAspectRatio="none",
+        which squashes the guy wires and beam into the mast on mobile if the tower
+        lives inside it. Base sits at the mid-range peak at x=800/1440=55.55%,
+        y=205/360=56.94%; top at y=158/360=43.89%. */}
+    <svg className="mtn-tower-svg" viewBox="0 0 12 47" preserveAspectRatio="xMidYMid meet" aria-hidden>
+      <g className="mtn-tower" opacity="0.9">
+        <line className="mast" x1="6" y1="47" x2="6" y2="0" stroke="#2a3748" strokeLinecap="square" />
+        <line className="guy"  x1="6" y1="17" x2="0" y2="42" stroke="#2a3748" opacity="0.7" />
+        <line className="guy"  x1="6" y1="17" x2="12" y2="42" stroke="#2a3748" opacity="0.7" />
+        <line className="beam" x1="1" y1="10" x2="11" y2="10" stroke="#2a3748" />
+      </g>
     </svg>
     {/* Aviation beacon — pulled out of the SVG so it stays a true circle regardless of
         the viewBox's non-uniform stretch (preserveAspectRatio="none" distorts circles). */}
