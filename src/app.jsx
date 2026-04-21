@@ -1,6 +1,11 @@
 // App root
 
+// Keep in sync with the inline localStorage read in index.html.
+const LANG_STORAGE_KEY = 'croptiptap.lang';
+
 const App = () => {
+  // Persisted language is already applied to window.__TWEAKS in the inline
+  // script (so <html lang> and first paint agree), so we can read it as-is here.
   const [tweaks, setTweaks] = React.useState(window.__TWEAKS || {});
   const [tweaksActive, setTweaksActive] = React.useState(false);
   const [menuOpen, setMenuOpen] = React.useState(false);
@@ -60,6 +65,7 @@ const App = () => {
   const setLang = (l) => {
     const patch = { language: l };
     setTweaks(prev => ({ ...prev, ...patch }));
+    try { localStorage.setItem(LANG_STORAGE_KEY, l); } catch (e) {}
     try { window.parent.postMessage({ type: '__edit_mode_set_keys', edits: patch }, '*'); } catch (e) {}
   };
 

@@ -1,4 +1,4 @@
-// Atomic reusable pieces: Logo, Mountain silhouette, reveal observer, Stripes
+// Atomic reusable pieces: Logo, Mountain silhouette, Stripes, ScrambleNum
 
 const Logo = ({ className = 'nav-logo' }) => (
   <img src="assets/logo.png" alt="Croptiptap" className={className} />

@@ -872,9 +872,10 @@ body .sherb-map .sm-roads { stroke: rgba(10,30,52,0.22); }
 .contact-side a { color: var(--ice); }
 .contact-side-block + .contact-side-block { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--line); }
 
-/* Footer */
+/* Footer. The element has both .container and .footer classes, so keep the
+   horizontal padding on .container intact — only set block padding here. */
 .footer {
-  padding: 40px 0;
+  padding-block: 40px;
   border-top: 1px solid var(--line);
   display: flex;
   justify-content: space-between;
@@ -1000,7 +1001,7 @@ body .tag { color: var(--fog); }
   .stat { padding: 24px 20px; }
   .stat .num { font-size: 36px; }
   .partner { padding: 32px 16px; min-height: 96px; font-size: 17px; }
-  .footer { flex-direction: column; align-items: flex-start; gap: 20px; padding: 36px 0; }
+  .footer { flex-direction: column; align-items: flex-start; gap: 20px; padding-block: 36px; }
   .footer .footer-logo { height: 22px; }
   .footer > div:last-child { font-size: 11px; line-height: 1.7; letter-spacing: 0.08em; }
 }
