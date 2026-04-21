@@ -7,6 +7,26 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const DIST = join(ROOT, 'dist');
+const SKIP_COMPRESS = process.argv.includes('--no-compress');
+const WITH_SOURCEMAP = process.argv.includes('--sourcemap');
+
+// Font subsets kept in the final bundle. Latin already covers EN + FR
+// (all French accents live in U+0000-00FF plus œŒ at U+0152-0153, which
+// fontsource includes in the latin subset). Add 'latin-ext' if you need
+// Czech/Polish/Turkish/etc.
+const KEEP_SUBSETS = new Set(['latin']);
+
+// fontsource file naming: {family}-{subset}-wght-{style}-{hash}.woff2.
+// Order matters: check the longer "-ext" variants first so the shorter
+// names don't substring-match them (e.g. latin-ext → latin).
+const KNOWN_SUBSETS = [
+  'latin-ext', 'latin',
+  'cyrillic-ext', 'cyrillic',
+  'greek-ext', 'greek',
+  'vietnamese',
+];
+const subsetOf = (filename) =>
+  KNOWN_SUBSETS.find((s) => filename.includes(`-${s}-wght-`)) ?? null;
 
 const SRC_FILES = [
   'src/copy.jsx',
@@ -44,24 +64,29 @@ const jsResult = await build({
   format: 'iife',
   target: ['es2019'],
   jsx: 'transform',
+  alias: {
+    'react': 'preact/compat',
+    'react-dom': 'preact/compat',
+    'react-dom/client': 'preact/compat/client',
+  },
   define: { 'process.env.NODE_ENV': '"production"' },
   drop: ['console', 'debugger'],
   legalComments: 'none',
-  sourcemap: true,
+  sourcemap: WITH_SOURCEMAP,
   write: false,
 });
 
 const jsFile = jsResult.outputFiles.find((f) => !f.path.endsWith('.map'));
-const jsMapFile = jsResult.outputFiles.find((f) => f.path.endsWith('.map'));
 const jsHash = hash(jsFile.contents);
 const jsName = `app.${jsHash}.js`;
 
-const jsText = td
-  .decode(jsFile.contents)
-  .replace(/\/\/# sourceMappingURL=\S+/m, `//# sourceMappingURL=${jsName}.map`);
-
+let jsText = td.decode(jsFile.contents);
+if (WITH_SOURCEMAP) {
+  jsText = jsText.replace(/\/\/# sourceMappingURL=\S+/m, `//# sourceMappingURL=${jsName}.map`);
+  const jsMapFile = jsResult.outputFiles.find((f) => f.path.endsWith('.map'));
+  await writeFile(join(DIST, `${jsName}.map`), jsMapFile.contents);
+}
 await writeFile(join(DIST, jsName), jsText);
-await writeFile(join(DIST, `${jsName}.map`), jsMapFile.contents);
 
 // --- CSS + fonts (via esbuild asset pipeline) --------------------------------
 
@@ -73,14 +98,37 @@ const cssResult = await build({
   entryNames: 'styles.[hash]',
   assetNames: 'fonts/[name]-[hash]',
   loader: { '.woff2': 'file', '.woff': 'file' },
-  sourcemap: true,
+  sourcemap: WITH_SOURCEMAP,
   metafile: true,
 });
 
-const cssOutput = Object.keys(cssResult.metafile.outputs).find(
+const cssOutputPath = Object.keys(cssResult.metafile.outputs).find(
   (p) => p.endsWith('.css') && cssResult.metafile.outputs[p].entryPoint,
 );
-const cssName = basename(cssOutput);
+const origCssPath = join(ROOT, cssOutputPath);
+
+// Strip @font-face blocks whose url() points at a subset we're not keeping.
+let cssText = await readFile(origCssPath, 'utf8');
+cssText = cssText.replace(/@font-face\{[^}]+\}/g, (block) => {
+  const urlMatch = block.match(/url\(["']?([^"')]+)["']?\)/);
+  if (!urlMatch) return block;
+  const filename = basename(urlMatch[1]);
+  return KEEP_SUBSETS.has(subsetOf(filename)) ? block : '';
+});
+
+// Content changed → re-hash and rename so the filename hash matches.
+await rm(origCssPath);
+const cssHash = hash(Buffer.from(cssText, 'utf8'));
+const cssName = `styles.${cssHash}.css`;
+await writeFile(join(DIST, cssName), cssText);
+
+// Delete woff2 files for subsets we don't keep.
+const fontsDir = join(DIST, 'fonts');
+for (const f of await readdir(fontsDir)) {
+  if (!KEEP_SUBSETS.has(subsetOf(f))) {
+    await rm(join(fontsDir, f));
+  }
+}
 
 // --- Static assets -----------------------------------------------------------
 
@@ -118,25 +166,35 @@ for (const file of await walk(DIST)) {
   const ext = extname(file);
   if (!COMPRESSIBLE.has(ext)) continue;
   const raw = await readFile(file);
-  const gz = gzipSync(raw, { level: 9 });
-  const br = brotliCompressSync(raw, {
-    params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 11 },
-  });
-  await writeFile(`${file}.gz`, gz);
-  await writeFile(`${file}.br`, br);
+  const row = { path: relative(DIST, file), raw: raw.length };
   totalRaw += raw.length;
-  totalGz += gz.length;
-  totalBr += br.length;
-  rows.push({ path: relative(DIST, file), raw: raw.length, gz: gz.length, br: br.length });
+
+  if (!SKIP_COMPRESS) {
+    const gz = gzipSync(raw, { level: 9 });
+    const br = brotliCompressSync(raw, {
+      params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 11 },
+    });
+    await writeFile(`${file}.gz`, gz);
+    await writeFile(`${file}.br`, br);
+    row.gz = gz.length;
+    row.br = br.length;
+    totalGz += gz.length;
+    totalBr += br.length;
+  }
+  rows.push(row);
 }
 
 rows.sort((a, b) => b.raw - a.raw);
-console.log('Built → dist/');
+const flags = [
+  SKIP_COMPRESS ? 'no sidecars' : null,
+  WITH_SOURCEMAP ? 'with sourcemaps' : null,
+].filter(Boolean).join(', ');
+console.log(`Built → dist/${flags ? ` (${flags})` : ''}`);
+const fmtExtras = (r) =>
+  SKIP_COMPRESS ? '' : `   gz ${kb(r.gz).padStart(8)}   br ${kb(r.br).padStart(8)}`;
 for (const r of rows) {
-  console.log(
-    `  ${r.path.padEnd(40)}  ${kb(r.raw).padStart(9)}   gz ${kb(r.gz).padStart(8)}   br ${kb(r.br).padStart(8)}`,
-  );
+  console.log(`  ${r.path.padEnd(40)}  ${kb(r.raw).padStart(9)}${fmtExtras(r)}`);
 }
 console.log(
-  `  ${'TOTAL'.padEnd(40)}  ${kb(totalRaw).padStart(9)}   gz ${kb(totalGz).padStart(8)}   br ${kb(totalBr).padStart(8)}`,
+  `  ${'TOTAL'.padEnd(40)}  ${kb(totalRaw).padStart(9)}${fmtExtras({ gz: totalGz, br: totalBr })}`,
 );

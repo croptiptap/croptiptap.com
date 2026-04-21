@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
+    "build:onchain": "node build.mjs --no-compress",
     "preview": "npx --yes serve dist"
   },
   "devDependencies": {
@@ -11,7 +12,6 @@
     "@fontsource-variable/jetbrains-mono": "^5.2.8",
     "@fontsource-variable/space-grotesk": "^5.2.10",
     "esbuild": "^0.25.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "preact": "^10.29.1"
   }
 }
