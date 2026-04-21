@@ -2,14 +2,14 @@
 
 > AI and blockchain engineering studio based in Sherbrooke, Québec. Primary engineering partner of the Manifest Network — a decentralized physical infrastructure network (DePIN) for verifiable compute.
 
-Croptiptap is an independent engineering practice established in 2025. The work draws on two decades in computer science and imaging — including twelve years as co-founder and CTO of an R&D medical-imaging company — before moving into blockchain infrastructure and applied cryptography. Six years in blockchain, two mainnet launches, one Hashlock security audit. Engagements are senior, hands-on, and chosen for rigor.
+Croptiptap is an independent engineering practice established in 2025. Two decades in computer science and imaging came first — twelve of them as co-founder and CTO of an R&D medical-imaging company — before a move into blockchain infrastructure and applied cryptography. Six years later: two mainnet launches and one Hashlock audit. Engagements are senior, hands-on, and picked for the work rather than the volume.
 
 ## Focus areas
 
-- **Cryptography & AI** — Novel cryptographic primitives for trustless computation; integration of ethical, decentralized AI models.
-- **Distributed Compute & Hardware** — Protocols and real-world hardware for verifiable, geographically distributed compute and secure data hosting.
-- **Transparent Governance** — On-chain governance, verifiable upgrades, auditable decision systems — mechanisms that let networks change without breaking trust.
-- **Research to Deployment** — Whitepaper to mainnet: architecture, prototyping, engineering, security review, and long-term production operations.
+- **Cryptography & AI** — New cryptographic primitives for trustless computation. Decentralized AI models that don't require trusting a single vendor.
+- **Distributed Compute & Hardware** — Protocols and hardware for verifiable, geographically distributed compute. Secure data hosting on the same stack.
+- **Transparent Governance** — On-chain governance, verifiable upgrades, auditable decisions. The mechanisms that let a network change without breaking trust.
+- **Research to Deployment** — Whitepaper to mainnet: architecture, prototyping, engineering, security review, and the long tail of keeping things running in production.
 
 ## Selected work
 
