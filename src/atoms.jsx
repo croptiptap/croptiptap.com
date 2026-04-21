@@ -50,18 +50,6 @@ const Mountains = () => (
   </div>
 );
 
-// IntersectionObserver hook for reveal-on-scroll animations
-const useReveal = () => {
-  React.useEffect(() => {
-    const els = document.querySelectorAll('.reveal');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
-    }, { threshold: 0.08 });
-    els.forEach(el => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-};
-
 // Decorative diagonal stripes SVG
 const Stripes = ({ color = 'currentColor' }) => (
   <svg width="24" height="16" viewBox="0 0 24 16" aria-hidden>
@@ -143,4 +131,4 @@ const ScrambleNum = ({ value }) => {
   );
 };
 
-Object.assign(window, { Logo, Mountains, useReveal, Stripes, ScrambleNum });
+Object.assign(window, { Logo, Mountains, Stripes, ScrambleNum });

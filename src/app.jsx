@@ -53,6 +53,10 @@ const App = () => {
   const lang = tweaks.language || 'en';
   const t = window.COPY[lang];
 
+  React.useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   const setLang = (l) => {
     const patch = { language: l };
     setTweaks(prev => ({ ...prev, ...patch }));

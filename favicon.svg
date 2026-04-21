@@ -1,8 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="4" fill="#0a0f14"/>
-  <g fill="#1fd1ff" transform="translate(6 8)">
-    <rect x="0" y="0" width="20" height="3" transform="skewX(-20)"/>
-    <rect x="0" y="6" width="20" height="3" transform="skewX(-20)"/>
-    <rect x="0" y="12" width="20" height="3" transform="skewX(-20)"/>
-  </g>
+  <style>
+    .bg { fill: #0a0f14; }
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #ffffff; }
+    }
+  </style>
+  <rect class="bg" width="32" height="32" rx="4"/>
+  <svg x="5" y="9" width="22" height="13.3" viewBox="0 0 83 50" preserveAspectRatio="xMidYMid meet">
+    <g fill="#00ccff">
+      <polygon points="53,0 82,0 74,13 44,13"/>
+      <polygon points="30,17 72,17 65,30 22,30"/>
+      <polygon points="9,34 62,34 53,49 1,49"/>
+    </g>
+  </svg>
 </svg>

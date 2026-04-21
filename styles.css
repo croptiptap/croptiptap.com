@@ -247,11 +247,6 @@ body .nav-drawer { background: #fff; }
   z-index: 0;
 }
 .hero-content { position: relative; z-index: 2; width: 100%; }
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 60px;
-}
 .hero h1 {
   font-family: 'Space Grotesk Variable', sans-serif;
   font-weight: 400;
@@ -978,46 +973,7 @@ body .tag { color: var(--fog); }
   margin-right: 3px;
 }
 
-/* Cockpit readout — top-right of hero */
-.cockpit {
-  position: absolute;
-  top: 100px;
-  right: 40px;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  text-align: right;
-  font-family: 'JetBrains Mono Variable', monospace;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  pointer-events: none;
-}
-.cockpit-row {
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
-}
-.cockpit-k { color: var(--fog); opacity: 0.85; }
-.cockpit-v { color: var(--snow); font-weight: 400; }
-.cockpit-dot {
-  width: 5px; height: 5px; border-radius: 50%;
-  background: var(--ice);
-  display: inline-block;
-  animation: pulse 2.4s ease-in-out infinite;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ice) 15%, transparent);
-}
-body .cockpit-v { color: #0a1420; }
-body .cockpit-k { color: #5a6b7e; }
-@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
-@media (max-width: 860px) {
-  .cockpit { top: 88px; right: 24px; font-size: 10px; gap: 4px; }
-  .cockpit-row { gap: 8px; }
-}
 @media (max-width: 720px) {
-  .cockpit { display: none; }
   .hero { padding: 120px 0 60px; min-height: 100vh; }
   .hero h1 { margin-top: 18px; }
   .hero-sub { font-size: 16px; margin-top: 20px; }
