@@ -10,7 +10,7 @@ const COPY = {
       cta: 'Start a project'
     },
     hero: {
-      eyebrow: 'Engineering studio · Sherbrooke, Québec',
+      eyebrow: 'Engineering studio · Est. 2025',
       h1a: 'We build',
       h1b: 'resilient',
       h1c: ' systems for a',
@@ -18,9 +18,7 @@ const COPY = {
       h1e: ' world.',
       sub: 'Croptiptap is an AI and blockchain engineering studio. We are the primary engineering partner of the Manifest Network — a decentralized physical infrastructure network (DePIN) for compute.',
       ctaPrimary: 'Say hello',
-      ctaSecondary: 'See our work',
-      weatherLabel: 'Sherbrooke',
-      timeLabel: 'Local time'
+      ctaSecondary: 'See our work'
     },
     services: {
       idx: '01 / Core focus',
@@ -77,8 +75,8 @@ const COPY = {
     },
     studio: {
       idx: '03 / Studio',
-      title: 'An independent practice rooted in ',
-      titleEm: 'Québec.',
+      title: 'An independent practice, ',
+      titleEm: 'twenty years in.',
       body: 'Croptiptap is an independent engineering practice, established in 2025 in Sherbrooke, Québec. The work draws on two decades in computer science and imaging — including twelve years as co-founder and CTO of an R&D medical-imaging company — before moving into blockchain infrastructure and applied cryptography. Six years in, that path includes two mainnet launches and a Hashlock security audit. Engagements are senior, hands-on, and chosen for their rigor.',
       stats: [
         { n: '20+', l: 'Years engineering' },
@@ -135,7 +133,7 @@ const COPY = {
       cta: 'Démarrer un projet'
     },
     hero: {
-      eyebrow: 'Studio d\'ingénierie · Sherbrooke, Québec',
+      eyebrow: 'Studio d\'ingénierie · Est. 2025',
       h1a: 'Des systèmes',
       h1b: 'résilients',
       h1c: ' pour un monde',
@@ -143,9 +141,7 @@ const COPY = {
       h1e: '.',
       sub: 'Croptiptap est un studio d\'ingénierie en IA et en chaîne de blocs. Nous sommes le partenaire principal du Manifest Network — un réseau d\'infrastructure physique décentralisée (DePIN) pour le calcul.',
       ctaPrimary: 'Dire bonjour',
-      ctaSecondary: 'Voir nos projets',
-      weatherLabel: 'Sherbrooke',
-      timeLabel: 'Heure locale'
+      ctaSecondary: 'Voir nos projets'
     },
     services: {
       idx: '01 / Domaines clés',
@@ -202,8 +198,8 @@ const COPY = {
     },
     studio: {
       idx: '03 / Studio',
-      title: 'Une pratique indépendante, enracinée au ',
-      titleEm: 'Québec.',
+      title: 'Une pratique indépendante, ',
+      titleEm: 'vingt ans au compteur.',
       body: 'Croptiptap est une pratique d\'ingénierie indépendante, établie en 2025 à Sherbrooke, au Québec. Le travail s\'appuie sur deux décennies en informatique et en imagerie — dont douze ans comme cofondateur et CTO d\'une entreprise de R-D en imagerie médicale — avant un virage vers l\'infrastructure blockchain et la cryptographie appliquée. Six ans plus tard, ce parcours inclut deux lancements de mainnet et un audit de sécurité Hashlock. Les mandats sont seniors, directs, et choisis pour leur rigueur.',
       stats: [
         { n: '20+', l: 'Années en ingénierie' },
