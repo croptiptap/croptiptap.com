@@ -1,0 +1,142 @@
+import { build } from 'esbuild';
+import { readFile, writeFile, mkdir, cp, rm, readdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { gzipSync, brotliCompressSync, constants as zlibConstants } from 'node:zlib';
+import { dirname, join, basename, extname, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = dirname(fileURLToPath(import.meta.url));
+const DIST = join(ROOT, 'dist');
+
+const SRC_FILES = [
+  'src/copy.jsx',
+  'src/atoms.jsx',
+  'src/hero.jsx',
+  'src/sections.jsx',
+  'src/tweaks.jsx',
+  'src/app.jsx',
+];
+
+const hash = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 8);
+const kb = (n) => (n / 1024).toFixed(1) + ' KB';
+const td = new TextDecoder();
+
+await rm(DIST, { recursive: true, force: true });
+await mkdir(DIST, { recursive: true });
+
+// --- JS bundle ---------------------------------------------------------------
+
+const concatenated = (
+  await Promise.all(SRC_FILES.map((f) => readFile(join(ROOT, f), 'utf8')))
+).join('\n');
+
+const entry = `
+import * as React from 'react';
+import * as ReactDOM from 'react-dom/client';
+${concatenated}
+`;
+
+const jsResult = await build({
+  stdin: { contents: entry, loader: 'jsx', resolveDir: ROOT, sourcefile: 'app.jsx' },
+  outfile: join(DIST, 'app.js'),
+  bundle: true,
+  minify: true,
+  format: 'iife',
+  target: ['es2019'],
+  jsx: 'transform',
+  define: { 'process.env.NODE_ENV': '"production"' },
+  drop: ['console', 'debugger'],
+  legalComments: 'none',
+  sourcemap: true,
+  write: false,
+});
+
+const jsFile = jsResult.outputFiles.find((f) => !f.path.endsWith('.map'));
+const jsMapFile = jsResult.outputFiles.find((f) => f.path.endsWith('.map'));
+const jsHash = hash(jsFile.contents);
+const jsName = `app.${jsHash}.js`;
+
+const jsText = td
+  .decode(jsFile.contents)
+  .replace(/\/\/# sourceMappingURL=\S+/m, `//# sourceMappingURL=${jsName}.map`);
+
+await writeFile(join(DIST, jsName), jsText);
+await writeFile(join(DIST, `${jsName}.map`), jsMapFile.contents);
+
+// --- CSS + fonts (via esbuild asset pipeline) --------------------------------
+
+const cssResult = await build({
+  entryPoints: [join(ROOT, 'styles.css')],
+  outdir: DIST,
+  bundle: true,
+  minify: true,
+  entryNames: 'styles.[hash]',
+  assetNames: 'fonts/[name]-[hash]',
+  loader: { '.woff2': 'file', '.woff': 'file' },
+  sourcemap: true,
+  metafile: true,
+});
+
+const cssOutput = Object.keys(cssResult.metafile.outputs).find(
+  (p) => p.endsWith('.css') && cssResult.metafile.outputs[p].entryPoint,
+);
+const cssName = basename(cssOutput);
+
+// --- Static assets -----------------------------------------------------------
+
+await cp(join(ROOT, 'assets'), join(DIST, 'assets'), { recursive: true });
+
+// --- HTML --------------------------------------------------------------------
+
+let html = await readFile(join(ROOT, 'index.html'), 'utf8');
+html = html
+  .replace(/href="styles\.css[^"]*"/, `href="${cssName}"`)
+  .replace(/<script[^>]*src="https:\/\/unpkg\.com\/[^"]*"[^>]*><\/script>\s*/g, '')
+  .replace(/<script[^>]*type="text\/babel"[^>]*><\/script>\s*/g, '')
+  .replace('</head>', `<link rel="preload" as="script" href="${jsName}">\n</head>`)
+  .replace('</body>', `<script src="${jsName}" defer></script>\n</body>`);
+await writeFile(join(DIST, 'index.html'), html);
+
+// --- Pre-compression (gzip + brotli) -----------------------------------------
+
+const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.map', '.svg', '.json', '.txt']);
+
+const walk = async (dir) => {
+  const out = [];
+  for (const e of await readdir(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) out.push(...(await walk(p)));
+    else out.push(p);
+  }
+  return out;
+};
+
+const rows = [];
+let totalRaw = 0, totalGz = 0, totalBr = 0;
+
+for (const file of await walk(DIST)) {
+  const ext = extname(file);
+  if (!COMPRESSIBLE.has(ext)) continue;
+  const raw = await readFile(file);
+  const gz = gzipSync(raw, { level: 9 });
+  const br = brotliCompressSync(raw, {
+    params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 11 },
+  });
+  await writeFile(`${file}.gz`, gz);
+  await writeFile(`${file}.br`, br);
+  totalRaw += raw.length;
+  totalGz += gz.length;
+  totalBr += br.length;
+  rows.push({ path: relative(DIST, file), raw: raw.length, gz: gz.length, br: br.length });
+}
+
+rows.sort((a, b) => b.raw - a.raw);
+console.log('Built → dist/');
+for (const r of rows) {
+  console.log(
+    `  ${r.path.padEnd(40)}  ${kb(r.raw).padStart(9)}   gz ${kb(r.gz).padStart(8)}   br ${kb(r.br).padStart(8)}`,
+  );
+}
+console.log(
+  `  ${'TOTAL'.padEnd(40)}  ${kb(totalRaw).padStart(9)}   gz ${kb(totalGz).padStart(8)}   br ${kb(totalBr).padStart(8)}`,
+);
