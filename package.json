@@ -1,35 +1,17 @@
 {
-  "name": "croptiptap",
+  "name": "croptiptap.com",
   "private": true,
-  "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "@emotion/react": "11.14.0",
-    "@emotion/styled": "11.14.1",
-    "@fontsource-variable/montserrat": "5.2.8",
-    "@mui/icons-material": "7.3.7",
-    "@mui/material": "7.3.7",
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "react-router-dom": "7.12.0"
+    "build": "node build.mjs",
+    "build:onchain": "node build.mjs --no-compress",
+    "preview": "npx --yes serve dist"
   },
   "devDependencies": {
-    "@eslint/js": "9.39.2",
-    "@types/react": "19.2.8",
-    "@types/react-dom": "19.2.3",
-    "@vitejs/plugin-react": "5.1.2",
-    "eslint": "9.39.2",
-    "eslint-plugin-react": "7.37.5",
-    "eslint-plugin-react-hooks": "7.0.1",
-    "eslint-plugin-react-refresh": "0.4.26",
-    "globals": "17.0.0",
-    "prettier": "3.8.0",
-    "vite": "7.3.1"
+    "@fontsource-variable/inter": "^5.2.8",
+    "@fontsource-variable/jetbrains-mono": "^5.2.8",
+    "@fontsource-variable/space-grotesk": "^5.2.10",
+    "esbuild": "^0.25.0",
+    "preact": "^10.29.1"
   }
 }

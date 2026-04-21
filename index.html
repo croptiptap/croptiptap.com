@@ -1,31 +1,112 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <link rel="icon" href="/favicon.png" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Croptiptap Studio | Web3 Infrastructure</title>
-  <meta name="description" content="Croptiptap Studio builds resilient, decentralized infrastructure at the intersection of cryptography, AI, distributed compute, and transparent governance." />
-  <meta name="keywords" content="croptiptap, web3, blockchain, decentralized infrastructure, manifest network, crypto, grants">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Croptiptap — AI &amp; Blockchain Engineering Studio</title>
+<meta name="description" content="Croptiptap is an AI and blockchain engineering studio. We build resilient, verifiable systems across cryptography, distributed compute, and on-chain governance — from research to mainnet." />
+<meta name="author" content="Croptiptap inc." />
+<meta name="theme-color" content="#ffffff" />
+<meta name="color-scheme" content="light" />
+<link rel="canonical" href="https://croptiptap.com/" />
 
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://croptiptap.com/" />
-  <meta property="og:title" content="Croptiptap Studio | Web3 Infrastructure" />
-  <meta property="og:description" content="Building resilient, decentralized infrastructure at the intersection of cryptography, AI, distributed compute, and transparent governance." />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
 
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:url" content="https://croptiptap.com/" />
-  <meta name="twitter:title" content="Croptiptap Studio | Web3 Infrastructure" />
-  <meta name="twitter:description" content="Building resilient, decentralized infrastructure at the intersection of cryptography, AI, distributed compute, and transparent governance." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Croptiptap" />
+<meta property="og:title" content="Croptiptap — AI &amp; Blockchain Engineering Studio" />
+<meta property="og:description" content="An engineering studio building resilient, verifiable systems for a decentralized world. Primary engineering partner of the Manifest Network." />
+<meta property="og:url" content="https://croptiptap.com/" />
+<meta property="og:image" content="https://croptiptap.com/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Croptiptap — AI &amp; Blockchain Engineering Studio" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="fr_CA" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Croptiptap — AI &amp; Blockchain Engineering Studio" />
+<meta name="twitter:description" content="An engineering studio building resilient, verifiable systems for a decentralized world." />
+<meta name="twitter:image" content="https://croptiptap.com/assets/og-image.png" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Croptiptap",
+  "legalName": "Croptiptap inc.",
+  "url": "https://croptiptap.com/",
+  "logo": "https://croptiptap.com/assets/logo.png",
+  "foundingDate": "2025",
+  "email": "hello@croptiptap.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Sherbrooke",
+    "addressRegion": "QC",
+    "addressCountry": "CA"
+  },
+  "areaServed": "Worldwide",
+  "knowsAbout": [
+    "Blockchain",
+    "Cryptography",
+    "Applied cryptography",
+    "Artificial intelligence",
+    "Distributed systems",
+    "DePIN",
+    "On-chain governance",
+    "Smart contracts",
+    "Cosmos SDK"
+  ],
+  "sameAs": [
+    "https://github.com/croptiptap"
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
-  <div id="root"></div>
-  <script src="/particles.js"></script>
-  <script type="module" src="/src/main.jsx"></script>
-</body>
+<div id="root"></div>
 
+<noscript>
+  <section style="max-width:720px;margin:40px auto;padding:24px;color:#dbe4ef;font-family:system-ui,sans-serif;line-height:1.6">
+    <h1>Croptiptap — AI &amp; Blockchain Engineering Studio</h1>
+    <p>Croptiptap is an AI and blockchain engineering studio based in Sherbrooke, Québec. We are the primary engineering partner of the Manifest Network — a decentralized physical infrastructure network (DePIN) for compute.</p>
+    <p><strong>Focus areas:</strong> cryptography &amp; AI, distributed compute &amp; hardware, transparent governance, research-to-deployment engineering.</p>
+    <p><strong>Contact:</strong> <a href="mailto:hello@croptiptap.com">hello@croptiptap.com</a></p>
+  </section>
+</noscript>
+
+<script>
+  const TWEAKS = /*EDITMODE-BEGIN*/{
+    "language": "en",
+    "accent": "#1fd1ff",
+    "aurora": true
+  }/*EDITMODE-END*/;
+  // Apply persisted language before React mounts so <html lang> and the first
+  // paint agree for returning FR visitors (no "flash of wrong language" for
+  // assistive tech). Key kept in sync with LANG_STORAGE_KEY in src/app.jsx.
+  try {
+    const saved = localStorage.getItem('croptiptap.lang');
+    if (saved === 'en' || saved === 'fr') {
+      TWEAKS.language = saved;
+      document.documentElement.lang = saved;
+    }
+  } catch (e) {}
+  window.__TWEAKS = TWEAKS;
+  if (TWEAKS.accent) document.documentElement.style.setProperty('--ice', TWEAKS.accent);
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="src/copy.jsx"></script>
+<script type="text/babel" src="src/atoms.jsx"></script>
+<script type="text/babel" src="src/hero.jsx"></script>
+<script type="text/babel" src="src/sections.jsx"></script>
+<script type="text/babel" src="src/tweaks.jsx"></script>
+<script type="text/babel" src="src/app.jsx"></script>
+</body>
 </html>

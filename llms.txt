@@ -1,0 +1,34 @@
+# Croptiptap
+
+> AI and blockchain engineering studio based in Sherbrooke, Québec. Primary engineering partner of the Manifest Network — a decentralized physical infrastructure network (DePIN) for verifiable compute.
+
+Croptiptap is an independent engineering practice established in 2025. The work draws on two decades in computer science and imaging — including twelve years as co-founder and CTO of an R&D medical-imaging company — before moving into blockchain infrastructure and applied cryptography. Six years in blockchain, two mainnet launches, one Hashlock security audit. Engagements are senior, hands-on, and chosen for rigor.
+
+## Focus areas
+
+- **Cryptography & AI** — Novel cryptographic primitives for trustless computation; integration of ethical, decentralized AI models.
+- **Distributed Compute & Hardware** — Protocols and real-world hardware for verifiable, geographically distributed compute and secure data hosting.
+- **Transparent Governance** — On-chain governance, verifiable upgrades, auditable decision systems — mechanisms that let networks change without breaking trust.
+- **Research to Deployment** — Whitepaper to mainnet: architecture, prototyping, engineering, security review, and long-term production operations.
+
+## Selected work
+
+- **2026** — Manifest Network leasing module: credit-based billing for SKU resources, with automatic settlement and provider withdrawals.
+- **2025** — First live cross-chain transfer between Manifest and Ethereum Mainnet; Hashlock security audit completed; Manifest Network mainnet genesis (validator coordination, genesis file, first production block).
+- **2024** — Manifest Network public testnet genesis (Proof-of-Authority consensus); Manifest Wallet (web wallet for account management, signing, transfers).
+- **2019** — MANY Protocol mainnet launch (Tendermint-based; now in maintenance mode as a legacy chain).
+
+## Partners
+
+- Manifest Network — core engineering
+- The Lifted Initiative — foundation
+- Chandra Station — engineering
+- Cosmos — ecosystem
+- Hashlock — audits
+
+## Contact
+
+- Email: hello@croptiptap.com
+- Location: Sherbrooke, Québec, Canada (45.4° N · 71.9° W)
+- Website: https://croptiptap.com/
+- Languages: English, French

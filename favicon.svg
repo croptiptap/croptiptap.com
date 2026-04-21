@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .bg { fill: #0a0f14; }
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #ffffff; }
+    }
+  </style>
+  <rect class="bg" width="32" height="32" rx="4"/>
+  <svg x="5" y="9" width="22" height="13.3" viewBox="0 0 83 50" preserveAspectRatio="xMidYMid meet">
+    <g fill="#00ccff">
+      <polygon points="53,0 82,0 74,13 44,13"/>
+      <polygon points="30,17 72,17 65,30 22,30"/>
+      <polygon points="9,34 62,34 53,49 1,49"/>
+    </g>
+  </svg>
+</svg>
