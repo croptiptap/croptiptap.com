@@ -134,6 +134,13 @@ for (const f of await readdir(fontsDir)) {
 
 await cp(join(ROOT, 'assets'), join(DIST, 'assets'), { recursive: true });
 
+// Root-level static files that must be served from the web root.
+const ROOT_FILES = ['robots.txt', 'sitemap.xml', 'llms.txt', 'favicon.svg'];
+await Promise.all(
+  ROOT_FILES.map((f) => cp(join(ROOT, f), join(DIST, f))),
+);
+await cp(join(ROOT, '.well-known'), join(DIST, '.well-known'), { recursive: true });
+
 // --- HTML --------------------------------------------------------------------
 
 let html = await readFile(join(ROOT, 'index.html'), 'utf8');
@@ -147,7 +154,7 @@ await writeFile(join(DIST, 'index.html'), html);
 
 // --- Pre-compression (gzip + brotli) -----------------------------------------
 
-const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.map', '.svg', '.json', '.txt']);
+const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.map', '.svg', '.json', '.txt', '.xml']);
 
 const walk = async (dir) => {
   const out = [];

@@ -1,0 +1,4 @@
+Contact: mailto:hello@croptiptap.com
+Expires: 2027-04-21T00:00:00.000Z
+Preferred-Languages: en, fr
+Canonical: https://croptiptap.com/.well-known/security.txt
