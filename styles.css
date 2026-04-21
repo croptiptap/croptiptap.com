@@ -30,8 +30,8 @@ body {
   overflow-x: hidden;
 }
 
-/* Light variant override */
-body.variant-safe {
+/* Theme colors (overrides :root defaults above) */
+body {
   --ink: #ffffff;
   --ink-2: #f7f9fc;
   --ink-3: #eef3f9;
@@ -94,7 +94,7 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid var(--line-strong);
   border-radius: 2px;
 }
-body.variant-safe .frost {
+body .frost {
   background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));
 }
 
@@ -108,12 +108,12 @@ body.variant-safe .frost {
   border-bottom: 1px solid var(--line);
   transition: background 0.3s;
 }
-body.variant-safe .nav {
+body .nav {
   background: linear-gradient(180deg, rgba(244,247,251,0.85), rgba(244,247,251,0.55));
 }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; }
 .nav-logo { height: 22px; display: block; }
-body.variant-safe .nav-logo { filter: invert(1) hue-rotate(180deg); }
+body .nav-logo { filter: invert(1) hue-rotate(180deg); }
 .nav-links { display: flex; gap: 36px; align-items: center; }
 .nav-links a {
   font-size: 13px;
@@ -158,7 +158,7 @@ body.variant-safe .nav-logo { filter: invert(1) hue-rotate(180deg); }
   transition: transform 0.3s, opacity 0.3s, background 0.2s;
   transform-origin: center;
 }
-body.variant-safe .nav-burger span { background: #0a1420; }
+body .nav-burger span { background: #0a1420; }
 .nav.menu-open .nav-burger span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
 .nav.menu-open .nav-burger span:nth-child(2) { opacity: 0; }
 .nav.menu-open .nav-burger span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
@@ -180,7 +180,7 @@ body.variant-safe .nav-burger span { background: #0a1420; }
   transform: translateY(-12px);
   transition: opacity 0.3s, transform 0.3s;
 }
-body.variant-safe .nav-drawer { background: #fff; }
+body .nav-drawer { background: #fff; }
 .nav-drawer.open {
   opacity: 1;
   pointer-events: auto;
@@ -330,9 +330,9 @@ body.variant-safe .nav-drawer { background: #fff; }
 @keyframes shimmerB { 0%,100% { filter: blur(120px) brightness(0.85) hue-rotate(0deg); } 50% { filter: blur(120px) brightness(1.2) hue-rotate(14deg); } }
 @keyframes shimmerC { 0%,100% { filter: blur(120px) brightness(0.7) hue-rotate(0deg); } 50% { filter: blur(120px) brightness(1.1) hue-rotate(-8deg); } }
 
-body.variant-safe .aurora-layer { opacity: 0.25; }
-body.variant-safe .aurora-layer .blob { filter: blur(130px); mix-blend-mode: multiply; opacity: 0.18; }
-body.variant-safe .grain { display: none; }
+body .aurora-layer { opacity: 0.25; }
+body .aurora-layer .blob { filter: blur(130px); mix-blend-mode: multiply; opacity: 0.18; }
+body .grain { display: none; }
 
 .mountain-layer {
   position: absolute; left: 0; right: 0; bottom: 0;
@@ -732,11 +732,11 @@ body.variant-safe .grain { display: none; }
 .sherb-map .sm-scale { stroke: var(--fog); }
 .sherb-map .sm-compass-arrow { fill: var(--fog); stroke: none; }
 
-body.variant-safe .sherb-map .sm-grid-fine { stroke: rgba(10,30,52,0.12); }
-body.variant-safe .sherb-map .sm-grid-coarse { stroke: rgba(10,30,52,0.22); }
-body.variant-safe .sherb-map .sm-river-halo { stroke-opacity: 0.22; }
-body.variant-safe .sherb-map .sm-river { stroke-opacity: 0.9; }
-body.variant-safe .sherb-map .sm-roads { stroke: rgba(10,30,52,0.22); }
+body .sherb-map .sm-grid-fine { stroke: rgba(10,30,52,0.12); }
+body .sherb-map .sm-grid-coarse { stroke: rgba(10,30,52,0.22); }
+body .sherb-map .sm-river-halo { stroke-opacity: 0.22; }
+body .sherb-map .sm-river { stroke-opacity: 0.9; }
+body .sherb-map .sm-roads { stroke: rgba(10,30,52,0.22); }
 
 /* Radar ping on map marker — expanding ring every 3.5s, staggered.
    Uses transform: scale() with transform-box: fill-box so the ring scales from its own center.
@@ -881,7 +881,7 @@ body.variant-safe .sherb-map .sm-roads { stroke: rgba(10,30,52,0.22); }
   color: var(--fog);
 }
 .footer-logo { height: 18px; }
-body.variant-safe .footer-logo { filter: invert(1) hue-rotate(180deg); }
+body .footer-logo { filter: invert(1) hue-rotate(180deg); }
 
 /* Tweaks panel */
 .tweaks-panel {
@@ -953,13 +953,13 @@ body.variant-safe .footer-logo { filter: invert(1) hue-rotate(180deg); }
 }
 .tweaks-toggle input { accent-color: var(--ice); }
 
-/* Safe variant — heavier hero weight, and a few selectors that don't use --ice in the base */
-body.variant-safe .hero h1 { font-size: clamp(34px, 6.5vw, 84px); font-weight: 500; }
-body.variant-safe .btn-primary { color: #fff; }
-body.variant-safe .btn-primary:hover { color: #fff; }
-body.variant-safe .nav-cta:hover { color: #fff; }
-body.variant-safe .field input, body.variant-safe .field textarea, body.variant-safe .field select { color: var(--snow); }
-body.variant-safe .tag { color: var(--fog); }
+/* Heavier hero weight, and a few selectors that don't use --ice via the base */
+body .hero h1 { font-size: clamp(34px, 6.5vw, 84px); font-weight: 500; }
+body .btn-primary { color: #fff; }
+body .btn-primary:hover { color: #fff; }
+body .nav-cta:hover { color: #fff; }
+body .field input, body .field textarea, body .field select { color: var(--snow); }
+body .tag { color: var(--fog); }
 
 /* Reveal animation */
 .reveal {
@@ -1009,8 +1009,8 @@ body.variant-safe .tag { color: var(--fog); }
   animation: pulse 2.4s ease-in-out infinite;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--ice) 15%, transparent);
 }
-body.variant-safe .cockpit-v { color: #0a1420; }
-body.variant-safe .cockpit-k { color: #5a6b7e; }
+body .cockpit-v { color: #0a1420; }
+body .cockpit-k { color: #5a6b7e; }
 @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
 @media (max-width: 860px) {
   .cockpit { top: 88px; right: 24px; font-size: 10px; gap: 4px; }

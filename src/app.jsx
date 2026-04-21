@@ -18,12 +18,8 @@ const App = () => {
     return () => { document.body.style.overflow = ''; };
   }, [menuOpen]);
 
-  // Always apply safe theme (single theme — no variants)
-  React.useEffect(() => {
-    document.body.classList.add('variant-safe');
-  }, []);
-
-  // Apply accent color as CSS variable
+  // Accent is applied inline in index.html to avoid a flash on first paint;
+  // this effect keeps it in sync when the Tweaks panel changes it at runtime.
   React.useEffect(() => {
     if (tweaks.accent) {
       document.documentElement.style.setProperty('--ice', tweaks.accent);
