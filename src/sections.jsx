@@ -217,7 +217,7 @@ const Contact = ({ t }) => {
             ))}
             <div className="contact-side-block">
               <div className="mono">Coordinates</div>
-              <svg viewBox="0 0 240 180" className="sherb-map" style={{ width: '100%', marginTop: 16, display: 'block' }} aria-label="Wireframe map of Sherbrooke">
+              <svg viewBox="0 0 240 180" className="sherb-map" style={{ width: '100%', marginTop: 16, display: 'block' }} aria-label="Regional wireframe map: Sherbrooke, north of the 45th parallel">
                 <defs>
                   <pattern id="gridp" width="12" height="12" patternUnits="userSpaceOnUse">
                     <path d="M12 0H0V12" fill="none" className="sm-grid-fine" strokeWidth="0.5"/>
@@ -229,55 +229,63 @@ const Contact = ({ t }) => {
                 <rect width="240" height="180" fill="url(#gridp)" />
                 <rect width="240" height="180" fill="url(#gridp2)" />
 
-                {/* Saint-François river: flows NE to SW across the map */}
-                <path d="M230 10 C 200 35, 175 50, 150 75 S 115 110, 90 130 S 45 165, 10 175"
+                {/* Continental labels — large, faint, background layer */}
+                <text x="50" y="52" className="sm-label-sub" fontFamily="JetBrains Mono Variable" fontSize="9" letterSpacing="4" opacity="0.4">CANADA</text>
+                <text x="170" y="156" className="sm-label-sub" fontFamily="JetBrains Mono Variable" fontSize="9" letterSpacing="4" opacity="0.4">U.S.A.</text>
+
+                {/* St. Lawrence river — flows ENE across the top (Montreal → Québec City) */}
+                <path d="M0 88 C 30 80, 55 78, 82 68 S 135 32, 180 18 S 225 4, 240 0"
                       fill="none" className="sm-river-halo" strokeWidth="3.5" strokeLinecap="round"/>
-                <path d="M230 10 C 200 35, 175 50, 150 75 S 115 110, 90 130 S 45 165, 10 175"
-                      fill="none" className="sm-river" strokeWidth="1.4" strokeLinecap="round"/>
+                <path d="M0 88 C 30 80, 55 78, 82 68 S 135 32, 180 18 S 225 4, 240 0"
+                      fill="none" className="sm-river" strokeWidth="1.3" strokeLinecap="round"/>
 
-                {/* Magog river: enters from west, meets Saint-François at confluence (~120,95) */}
-                <path d="M5 85 C 30 88, 55 92, 80 95 S 110 97, 122 96"
-                      fill="none" className="sm-river-halo" strokeWidth="2.8" strokeLinecap="round"/>
-                <path d="M5 85 C 30 88, 55 92, 80 95 S 110 97, 122 96"
-                      fill="none" className="sm-river" strokeWidth="1.2" strokeLinecap="round"/>
+                {/* Lake Champlain — elongated N-S, straddles the 45th parallel */}
+                <path d="M52 100 C 46 112, 46 134, 50 152 C 54 160, 60 156, 60 140 C 61 122, 58 106, 55 100 Z"
+                      fill="var(--ice)" fillOpacity="0.12" className="sm-river-halo" strokeWidth="2" strokeLinejoin="round"/>
+                <path d="M52 100 C 46 112, 46 134, 50 152 C 54 160, 60 156, 60 140 C 61 122, 58 106, 55 100 Z"
+                      fill="none" className="sm-river" strokeWidth="0.9" strokeLinejoin="round"/>
 
-                {/* Faint diagonal road hints */}
-                <g className="sm-roads" strokeWidth="0.4" fill="none">
-                  <path d="M30 40 L 180 130"/>
-                  <path d="M60 10 L 140 170"/>
-                  <path d="M0 130 L 200 40"/>
-                </g>
+                {/* Connecticut River — headwaters at the border, flows south (VT/NH boundary) */}
+                <path d="M148 108 C 150 128, 153 152, 151 180"
+                      fill="none" className="sm-river-halo" strokeWidth="2.2" strokeLinecap="round"/>
+                <path d="M148 108 C 150 128, 153 152, 151 180"
+                      fill="none" className="sm-river" strokeWidth="0.8" strokeLinecap="round"/>
 
-                {/* Confluence + location marker */}
-                <circle cx="122" cy="96" r="3" className="sm-dot"/>
-                <circle cx="122" cy="96" r="9" fill="none" className="sm-ring" strokeOpacity="0.5"/>
-                <circle cx="122" cy="96" r="16" fill="none" className="sm-ring" strokeOpacity="0.2"/>
+                {/* 45° N — US/Canada border */}
+                <path d="M0 103 H 240" fill="none" className="sm-roads" strokeWidth="0.6" strokeDasharray="4 3"/>
+
+                {/* Sherbrooke — location marker */}
+                <circle cx="113" cy="82" r="3" className="sm-dot"/>
+                <circle cx="113" cy="82" r="9" fill="none" className="sm-ring" strokeOpacity="0.5"/>
+                <circle cx="113" cy="82" r="16" fill="none" className="sm-ring" strokeOpacity="0.2"/>
                 {/* Radar ping — expands outward + fades. Telemetry, not decoration. */}
-                <circle cx="122" cy="96" r="3" fill="none" className="sm-ping sm-ping-1" strokeWidth="0.8"/>
-                <circle cx="122" cy="96" r="3" fill="none" className="sm-ping sm-ping-2" strokeWidth="0.8"/>
+                <circle cx="113" cy="82" r="3" fill="none" className="sm-ping sm-ping-1" strokeWidth="0.8"/>
+                <circle cx="113" cy="82" r="3" fill="none" className="sm-ping sm-ping-2" strokeWidth="0.8"/>
 
                 {/* Crosshair ticks */}
                 <g className="sm-ring" strokeWidth="0.6" strokeOpacity="0.6" fill="none">
-                  <path d="M122 78 V 86"/>
-                  <path d="M122 106 V 114"/>
-                  <path d="M104 96 H 112"/>
-                  <path d="M132 96 H 140"/>
+                  <path d="M113 64 V 72"/>
+                  <path d="M113 92 V 100"/>
+                  <path d="M95 82 H 103"/>
+                  <path d="M123 82 H 131"/>
                 </g>
 
-                {/* River labels */}
-                <text x="160" y="56" className="sm-label-sub" fontFamily="JetBrains Mono Variable" fontSize="6" letterSpacing="1">SAINT-FRANÇOIS</text>
-                <text x="22" y="80" className="sm-label-sub" fontFamily="JetBrains Mono Variable" fontSize="6" letterSpacing="1">MAGOG</text>
+                {/* Feature labels */}
+                <text x="175" y="14" className="sm-label-sub" fontFamily="JetBrains Mono Variable" fontSize="6" letterSpacing="1">ST. LAWRENCE</text>
+                <text x="66" y="138" className="sm-label-sub" fontFamily="JetBrains Mono Variable" fontSize="6" letterSpacing="1">CHAMPLAIN</text>
+                <text x="155" y="128" className="sm-label-sub" fontFamily="JetBrains Mono Variable" fontSize="5.5" letterSpacing="1">CONNECTICUT</text>
+                <text x="208" y="100" className="sm-label-sub" fontFamily="JetBrains Mono Variable" fontSize="5.5" letterSpacing="1">45° N</text>
 
-                {/* City label */}
-                <text x="132" y="92" className="sm-label-main" fontFamily="JetBrains Mono Variable" fontSize="7.5" letterSpacing="0.5">SHERBROOKE</text>
-                <text x="132" y="102" className="sm-label-sub" fontFamily="JetBrains Mono Variable" fontSize="6">45.4°N · 71.9°W</text>
+                {/* Sherbrooke label + coords */}
+                <text x="123" y="78" className="sm-label-main" fontFamily="JetBrains Mono Variable" fontSize="7.5" letterSpacing="0.5">SHERBROOKE</text>
+                <text x="123" y="88" className="sm-label-sub" fontFamily="JetBrains Mono Variable" fontSize="6">45.4°N · 71.9°W</text>
 
                 {/* Scale bar */}
-                <g transform="translate(14, 162)" className="sm-scale" strokeWidth="0.5" fill="none">
+                <g transform="translate(14, 170)" className="sm-scale" strokeWidth="0.5" fill="none">
                   <path d="M0 0 H 40"/>
                   <path d="M0 -2 V 2 M20 -2 V 2 M40 -2 V 2"/>
                 </g>
-                <text x="14" y="174" className="sm-label-sub" fontFamily="JetBrains Mono Variable" fontSize="5.5">0 — 2 km</text>
+                <text x="14" y="178" className="sm-label-sub" fontFamily="JetBrains Mono Variable" fontSize="5.5">0 — 100 km</text>
 
                 {/* N compass */}
                 <g transform="translate(218, 24)" className="sm-scale" strokeWidth="0.5" fill="none">
