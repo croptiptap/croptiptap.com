@@ -25,3 +25,11 @@ dist-ssr
 *.sw?
 
 **/.claude/settings.local.json
+
+# design-sync (claude.ai/design) — staged converter, generated bundle, machine state
+.ds-sync
+ds-bundle
+dist-ds
+.design-sync/.cache
+.design-sync/learnings
+.design-sync/node_modules

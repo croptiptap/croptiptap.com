@@ -1,0 +1,59 @@
+{
+  "projectId": "ff881792-ec2c-49e4-90fe-8c2f83f529c0",
+  "shape": "package",
+  "pkg": "croptiptap",
+  "globalName": "Croptiptap",
+  "buildCmd": "npm ci && node .design-sync/entry/build.mjs",
+  "cssEntry": "styles.css",
+  "docsDir": "../.design-sync/docs",
+  "overrides": {
+    "Hero": {
+      "cardMode": "column",
+      "viewport": "1200x800"
+    },
+    "Services": {
+      "cardMode": "column",
+      "viewport": "1200x800"
+    },
+    "Work": {
+      "cardMode": "column",
+      "viewport": "1200x800"
+    },
+    "Studio": {
+      "cardMode": "column",
+      "viewport": "1200x800"
+    },
+    "Partners": {
+      "cardMode": "column",
+      "viewport": "1200x800"
+    },
+    "Contact": {
+      "cardMode": "column",
+      "viewport": "1200x800"
+    },
+    "Footer": {
+      "cardMode": "column",
+      "viewport": "1200x200"
+    },
+    "Mountains": {
+      "cardMode": "column",
+      "viewport": "1200x600"
+    },
+    "App": {
+      "cardMode": "single",
+      "viewport": "1280x900"
+    }
+  },
+  "dtsPropsFor": {
+    "Hero": "  /** Copy for one language — `COPY.en` / `COPY.fr` from `window.Croptiptap.COPY` satisfy this (only `hero` is read). */\n  t: {\n    hero: {\n      /** Mono line above the headline (\"Engineering studio · Est. 2025\"). */\n      eyebrow: string;\n      /** Headline fragments, rendered as: h1a <em>h1b</em> h1c <em>h1d</em> h1e — the <em>s take the accent color. */\n      h1a: string;\n      h1b: string;\n      h1c: string;\n      h1d: string;\n      h1e: string;\n      sub: string;\n      /** Primary button (mailto:hello@croptiptap.com). */\n      ctaPrimary: string;\n      /** Secondary button (links to #work). */\n      ctaSecondary: string;\n    };\n  };\n  /** `aurora: true` renders the drifting color blobs behind the mountains. Always pass an object. */\n  tweaks: { aurora?: boolean };",
+    "Services": "  /** Copy for one language — `COPY.en` / `COPY.fr` from `window.Croptiptap.COPY` satisfy this (only `services` is read). */\n  t: {\n    services: {\n      /** Section index line (\"01 / Core focus\"). */\n      idx: string;\n      title: string;\n      lede: string;\n      /** One card each, 2x2 grid (1 column under 860px). */\n      items: { num: string; title: string; body: string; tags: string[] }[];\n    };\n  };",
+    "Work": "  /** Copy for one language — `COPY.en` / `COPY.fr` from `window.Croptiptap.COPY` satisfy this (only `work` is read). */\n  t: {\n    work: {\n      idx: string;\n      title: string;\n      lede: string;\n      /** Newest year first — the caps read `<first year> · NOW` and `<last year> · START`. */\n      items: { year: string; entries: { tag: string; title: string; desc: string }[] }[];\n    };\n  };",
+    "Studio": "  /** Copy for one language — `COPY.en` / `COPY.fr` from `window.Croptiptap.COPY` satisfy this (only `studio` is read). */\n  t: {\n    studio: {\n      idx: string;\n      /** Plain part of the heading; `titleEm` follows in an accented <em>. */\n      title: string;\n      titleEm: string;\n      body: string;\n      /** 2x2 stat tiles — `n` renders through <ScrambleNum/> (keep it short: \"20+\"), `l` is the mono label. */\n      stats: { n: string | number; l: string }[];\n    };\n  };",
+    "Partners": "  /** Copy for one language — `COPY.en` / `COPY.fr` from `window.Croptiptap.COPY` satisfy this (only `partners` is read). */\n  t: {\n    partners: {\n      idx: string;\n      title: string;\n      lede: string;\n      /** Text-only tiles: partner name + relationship. */\n      items: { name: string; kind: string }[];\n    };\n  };",
+    "Contact": "  /** Copy for one language — `COPY.en` / `COPY.fr` from `window.Croptiptap.COPY` satisfy this (only `contact` is read). */\n  t: {\n    contact: {\n      idx: string;\n      title: string;\n      titleEm: string;\n      sub: string;\n      /** Field labels plus the submit button's four status labels. */\n      fields: { name: string; email: string; company: string; budget: string; scope: string; send: string; sending: string; sent: string; error: string };\n      /** Options for the budget <select>. */\n      budgets: string[];\n      /** Blocks beside the form: mono key `k`, heading `h` (a link when `href` is set), optional `sub`. */\n      side: { k: string; h: string; href?: string; sub?: string }[];\n    };\n  };",
+    "Footer": "  /** Copy for one language — `COPY.en` / `COPY.fr` from `window.Croptiptap.COPY` satisfy this (only `footer` is read). */\n  t: { footer: { rights: string } };",
+    "Mountains": "  // No props — purely decorative. Needs a position:relative parent with a height.",
+    "App": "  // No props. Reads window.__TWEAKS ({ language?: 'en' | 'fr'; accent?: string; aurora?: boolean }) at mount."
+  },
+  "readmeHeader": ".design-sync/conventions.md"
+}

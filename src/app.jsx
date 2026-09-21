@@ -45,15 +45,8 @@ const App = () => {
     return () => window.removeEventListener('message', handler);
   }, []);
 
-  // Reveal on scroll
-  React.useEffect(() => {
-    const els = document.querySelectorAll('.reveal');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
-    }, { threshold: 0.08 });
-    els.forEach(el => io.observe(el));
-    return () => io.disconnect();
-  }, [tweaks.language]);
+  // Reveal on scroll (re-observe after a language switch re-renders the sections)
+  useReveal([tweaks.language]);
 
   const lang = tweaks.language || 'en';
   const t = window.COPY[lang];

@@ -1,4 +1,4 @@
-// Atomic reusable pieces: Logo, Mountain silhouette, Stripes, ScrambleNum
+// Atomic reusable pieces: Logo, Mountain silhouette, Stripes, ScrambleNum, useReveal
 
 const Logo = ({ className = 'nav-logo' }) => (
   <img src="assets/logo.png" alt="Croptiptap" className={className} />
@@ -136,4 +136,20 @@ const ScrambleNum = ({ value }) => {
   );
 };
 
-Object.assign(window, { Logo, Mountains, Stripes, ScrambleNum });
+// Reveal-on-scroll. Adds `.in` to every `.reveal` element once it enters the
+// viewport (.reveal is opacity:0 until then — see styles.css). Call once at the
+// page root; pass deps that re-render the sections (e.g. the language) so newly
+// mounted elements get observed too.
+const useReveal = (deps = []) => {
+  React.useEffect(() => {
+    const els = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.08 });
+    els.forEach(el => io.observe(el));
+    return () => io.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+};
+
+Object.assign(window, { Logo, Mountains, Stripes, ScrambleNum, useReveal });
